@@ -77,7 +77,6 @@ public class Clientes extends javax.swing.JFrame {
         jPanel2 = new javax.swing.JPanel();
         btnSidebarCitas = new javax.swing.JButton();
         btnSidebarClientes = new javax.swing.JButton();
-        btnSidebarConsultas = new javax.swing.JButton();
         btnSidebarMascotas = new javax.swing.JButton();
         btnSidebarServicios = new javax.swing.JButton();
         SpaceSidebar = new javax.swing.JLabel();
@@ -193,17 +192,8 @@ public class Clientes extends javax.swing.JFrame {
         btnSidebarClientes.setFocusPainted(false);
         btnSidebarClientes.setMargin(new java.awt.Insets(18, 18, 18, 18));
         btnSidebarClientes.setRolloverIcon(new javax.swing.ImageIcon(getClass().getResource("/img/SidebarIcon_ClientesHover.png"))); // NOI18N
+        btnSidebarClientes.addActionListener(this::btnSidebarClientesActionPerformed);
         jPanel2.add(btnSidebarClientes);
-
-        btnSidebarConsultas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/SidebarIcon_Mascotas.png"))); // NOI18N
-        btnSidebarConsultas.setAlignmentX(0.5F);
-        btnSidebarConsultas.setBorderPainted(false);
-        btnSidebarConsultas.setContentAreaFilled(false);
-        btnSidebarConsultas.setFocusPainted(false);
-        btnSidebarConsultas.setMargin(new java.awt.Insets(18, 18, 18, 18));
-        btnSidebarConsultas.setRolloverIcon(new javax.swing.ImageIcon(getClass().getResource("/img/SidebarIcon_MascotasHover.png"))); // NOI18N
-        btnSidebarConsultas.addActionListener(this::btnSidebarConsultasActionPerformed);
-        jPanel2.add(btnSidebarConsultas);
 
         btnSidebarMascotas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/SidebarIcon_Consultas.png"))); // NOI18N
         btnSidebarMascotas.setAlignmentX(0.5F);
@@ -641,7 +631,6 @@ public class Clientes extends javax.swing.JFrame {
         TableFooter.setLayout(new javax.swing.BoxLayout(TableFooter, javax.swing.BoxLayout.LINE_AXIS));
 
         jLabel5.setForeground(new java.awt.Color(89, 79, 66));
-        jLabel5.setText("23 registros");
         jLabel5.setAlignmentX(0.5F);
         jLabel5.setMaximumSize(new java.awt.Dimension(37000, 16));
         TableFooter.add(jLabel5);
@@ -976,19 +965,16 @@ public class Clientes extends javax.swing.JFrame {
         servicios.setVisible(true);
     }//GEN-LAST:event_btnSidebarServiciosActionPerformed
 
-    private void btnSidebarConsultasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSidebarConsultasActionPerformed
-        // TODO add your handling code here:
-        this.setVisible(false);
-        Consultas consultas = new Consultas();
-        consultas.setVisible(true);
-    }//GEN-LAST:event_btnSidebarConsultasActionPerformed
-
     private void btnSidebarCitasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSidebarCitasActionPerformed
         // TODO add your handling code here:
         this.setVisible(false);
         Citas citas = new Citas();
         citas.setVisible(true);
     }//GEN-LAST:event_btnSidebarCitasActionPerformed
+
+    private void btnSidebarClientesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSidebarClientesActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSidebarClientesActionPerformed
 
     /**
      * @param args the command line arguments
@@ -1033,7 +1019,6 @@ public class Clientes extends javax.swing.JFrame {
     private javax.swing.JButton btnSaberMas;
     private javax.swing.JButton btnSidebarCitas;
     private javax.swing.JButton btnSidebarClientes;
-    private javax.swing.JButton btnSidebarConsultas;
     private javax.swing.JButton btnSidebarMascotas;
     private javax.swing.JButton btnSidebarServicios;
     private javax.swing.JButton btnSoporte;

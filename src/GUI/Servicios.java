@@ -65,7 +65,6 @@ public class Servicios extends javax.swing.JFrame {
         jPanel2 = new javax.swing.JPanel();
         btnSidebarCitas = new javax.swing.JButton();
         btnSidebarClientes = new javax.swing.JButton();
-        btnSidebarConsultas = new javax.swing.JButton();
         btnSidebarMascotas = new javax.swing.JButton();
         btnSidebarServicios = new javax.swing.JButton();
         SpaceSidebar = new javax.swing.JLabel();
@@ -169,16 +168,6 @@ public class Servicios extends javax.swing.JFrame {
         btnSidebarClientes.setRolloverIcon(new javax.swing.ImageIcon(getClass().getResource("/img/SidebarIcon_ClientesHover.png"))); // NOI18N
         btnSidebarClientes.addActionListener(this::btnSidebarClientesActionPerformed);
         jPanel2.add(btnSidebarClientes);
-
-        btnSidebarConsultas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/SidebarIcon_Mascotas.png"))); // NOI18N
-        btnSidebarConsultas.setAlignmentX(0.5F);
-        btnSidebarConsultas.setBorderPainted(false);
-        btnSidebarConsultas.setContentAreaFilled(false);
-        btnSidebarConsultas.setFocusPainted(false);
-        btnSidebarConsultas.setMargin(new java.awt.Insets(18, 18, 18, 18));
-        btnSidebarConsultas.setRolloverIcon(new javax.swing.ImageIcon(getClass().getResource("/img/SidebarIcon_MascotasHover.png"))); // NOI18N
-        btnSidebarConsultas.addActionListener(this::btnSidebarConsultasActionPerformed);
-        jPanel2.add(btnSidebarConsultas);
 
         btnSidebarMascotas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/SidebarIcon_Consultas.png"))); // NOI18N
         btnSidebarMascotas.setAlignmentX(0.5F);
@@ -796,13 +785,6 @@ public class Servicios extends javax.swing.JFrame {
         citas.setVisible(true);
     }//GEN-LAST:event_btnSidebarCitasActionPerformed
 
-    private void btnSidebarConsultasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSidebarConsultasActionPerformed
-        // TODO add your handling code here:
-        this.setVisible(false);
-        Consultas consultas = new Consultas();
-        consultas.setVisible(true);
-    }//GEN-LAST:event_btnSidebarConsultasActionPerformed
-
     /**
      * @param args the command line arguments
      */
@@ -846,7 +828,6 @@ public class Servicios extends javax.swing.JFrame {
     private javax.swing.JButton btnSaberMas;
     private javax.swing.JButton btnSidebarCitas;
     private javax.swing.JButton btnSidebarClientes;
-    private javax.swing.JButton btnSidebarConsultas;
     private javax.swing.JButton btnSidebarMascotas;
     private javax.swing.JButton btnSidebarServicios;
     private javax.swing.JButton btnSoporte;
