@@ -52,7 +52,7 @@ public class Clientes extends javax.swing.JFrame {
         jtfCorreo.setText("");
         jtfDireccion.setText("");
         
-        jCalRegistro.setDate(new java.util.Date());
+        jCalRegistroo.setDate(new java.util.Date());
         
         TablaClientes.clearSelection();
         btnCrearRegistro.setText("Crear registro");
@@ -105,8 +105,6 @@ public class Clientes extends javax.swing.JFrame {
         TitleModule = new javax.swing.JLabel();
         jPanel15 = new javax.swing.JPanel();
         jPanel16 = new javax.swing.JPanel();
-        jScrollPane2 = new javax.swing.JScrollPane();
-        jPanel23 = new javax.swing.JPanel();
         jPanel6 = new javax.swing.JPanel();
         jPanel8 = new javax.swing.JPanel();
         jlNombre = new javax.swing.JLabel();
@@ -128,7 +126,7 @@ public class Clientes extends javax.swing.JFrame {
         jtfDireccion = new javax.swing.JTextField();
         jPanel20 = new javax.swing.JPanel();
         jlNombre6 = new javax.swing.JLabel();
-        jCalRegistro = new com.toedter.calendar.JCalendar();
+        jCalRegistroo = new com.toedter.calendar.JDateChooser();
         jPanel17 = new javax.swing.JPanel();
         jPanel9 = new javax.swing.JPanel();
         btnLimpiar = new javax.swing.JButton();
@@ -411,29 +409,10 @@ public class Clientes extends javax.swing.JFrame {
 
         jPanel15.add(jPanel16);
 
-        jScrollPane2.setBackground(new java.awt.Color(255, 255, 255));
-        jScrollPane2.setBorder(null);
-        jScrollPane2.setForeground(new java.awt.Color(255, 255, 255));
-        jScrollPane2.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
-        jScrollPane2.setFocusable(false);
-        jScrollPane2.setMinimumSize(new java.awt.Dimension(296, 16));
-        jScrollPane2.setPreferredSize(new java.awt.Dimension(296, 426));
-        jScrollPane2.setVerifyInputWhenFocusTarget(false);
-
-        jPanel23.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel23.setDoubleBuffered(false);
-        jPanel23.setEnabled(false);
-        jPanel23.setFocusable(false);
-        jPanel23.setMaximumSize(new java.awt.Dimension(280, 2147483647));
-        jPanel23.setMinimumSize(new java.awt.Dimension(280, 456));
-        jPanel23.setPreferredSize(new java.awt.Dimension(296, 424));
-        jPanel23.setRequestFocusEnabled(false);
-        jPanel23.setLayout(new javax.swing.BoxLayout(jPanel23, javax.swing.BoxLayout.Y_AXIS));
-
         jPanel6.setMinimumSize(new java.awt.Dimension(260, 208));
         jPanel6.setOpaque(false);
         jPanel6.setPreferredSize(new java.awt.Dimension(296, 208));
-        jPanel6.setLayout(new java.awt.GridLayout(6, 1, 0, 8));
+        jPanel6.setLayout(new java.awt.GridLayout(7, 1, 0, 4));
 
         jPanel8.setMaximumSize(new java.awt.Dimension(2147483647, 28));
         jPanel8.setOpaque(false);
@@ -580,12 +559,11 @@ public class Clientes extends javax.swing.JFrame {
 
         jPanel6.add(jPanel19);
 
-        jPanel23.add(jPanel6);
-
         jPanel20.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 0, 0, 0));
         jPanel20.setDoubleBuffered(false);
         jPanel20.setEnabled(false);
         jPanel20.setFocusable(false);
+        jPanel20.setMaximumSize(new java.awt.Dimension(2147483647, 248));
         jPanel20.setMinimumSize(new java.awt.Dimension(260, 248));
         jPanel20.setOpaque(false);
         jPanel20.setPreferredSize(new java.awt.Dimension(296, 210));
@@ -602,17 +580,11 @@ public class Clientes extends javax.swing.JFrame {
         jlNombre6.setMinimumSize(new java.awt.Dimension(80, 16));
         jlNombre6.setPreferredSize(new java.awt.Dimension(80, 16));
         jPanel20.add(jlNombre6);
+        jPanel20.add(jCalRegistroo);
 
-        jCalRegistro.setBackground(new java.awt.Color(255, 255, 255));
-        jCalRegistro.setMinimumSize(new java.awt.Dimension(191, 240));
-        jCalRegistro.setPreferredSize(new java.awt.Dimension(156, 240));
-        jPanel20.add(jCalRegistro);
+        jPanel6.add(jPanel20);
 
-        jPanel23.add(jPanel20);
-
-        jScrollPane2.setViewportView(jPanel23);
-
-        jPanel15.add(jScrollPane2);
+        jPanel15.add(jPanel6);
 
         jPanel17.setOpaque(false);
 
@@ -897,7 +869,6 @@ public class Clientes extends javax.swing.JFrame {
         // TODO add your handling code here:
         int fila = TablaClientes.getSelectedRow();
 
-        // 1. Validar si hay una fila seleccionada
         if (fila == -1) {
             JOptionPane.showMessageDialog(this, "Por favor seleccione un cliente de la tabla para eliminar.");
             return;
@@ -944,7 +915,7 @@ public class Clientes extends javax.swing.JFrame {
         String telefono = jtfTelefono.getText().trim();
         String correo = jtfCorreo.getText().trim();
         String direccion = jtfDireccion.getText().trim();
-        java.util.Date fechaSeleccionada = jCalRegistro.getDate();
+        java.util.Date fechaSeleccionada = jCalRegistroo.getDate();
 
         if (nombre.isEmpty() || apellidoP.isEmpty() || apellidoM.isEmpty() || 
             telefono.isEmpty() || correo.isEmpty() || direccion.isEmpty()) {
@@ -1016,13 +987,13 @@ public class Clientes extends javax.swing.JFrame {
             try {
                 java.text.SimpleDateFormat formato = new java.text.SimpleDateFormat("yyyy-MM-dd");
                 java.util.Date fechaParseada = formato.parse(valorFecha.toString().trim());
-                jCalRegistro.setDate(fechaParseada);
+                jCalRegistroo.setDate(fechaParseada);
             } catch (java.text.ParseException e) {
                 System.err.println("Error al parsear la fecha: " + e.getMessage());
-                jCalRegistro.setDate(null);
+                jCalRegistroo.setDate(null);
             }
         } else {
-            jCalRegistro.setDate(null);
+            jCalRegistroo.setDate(null);
         }
     }//GEN-LAST:event_btnEditarActionPerformed
 
@@ -1103,7 +1074,7 @@ public class Clientes extends javax.swing.JFrame {
     private javax.swing.JButton btnSidebarServicios1;
     private javax.swing.JButton btnSoporte;
     private javax.swing.JButton btnVolverInicio;
-    private com.toedter.calendar.JCalendar jCalRegistro;
+    private com.toedter.calendar.JDateChooser jCalRegistroo;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -1127,7 +1098,6 @@ public class Clientes extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel20;
     private javax.swing.JPanel jPanel21;
     private javax.swing.JPanel jPanel22;
-    private javax.swing.JPanel jPanel23;
     private javax.swing.JPanel jPanel24;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
@@ -1137,7 +1107,6 @@ public class Clientes extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JLabel jlNombre;
     private javax.swing.JLabel jlNombre1;
     private javax.swing.JLabel jlNombre2;
