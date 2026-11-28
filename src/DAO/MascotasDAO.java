@@ -22,11 +22,11 @@ public class MascotasDAO {
                      INSERT INTO mascotas(
                         nombre,
                         especie,
-                        raza,
-                        sexo,
-                        peso,
-                        vacuna,
                         edad,
+                        raza,
+                        peso,
+                        sexo,
+                        vacuna,
                         id_cliente
                      ) VALUES (?,?,?,?,?,?,?,?)
                      """;
@@ -36,11 +36,11 @@ public class MascotasDAO {
             
             ps.setString(1, mascota.getNombre());
             ps.setString(2, mascota.getEspecie());
-            ps.setString(3, mascota.getRaza());
-            ps.setString(4, mascota.getSexo());
+            ps.setInt(3, mascota.getEdad());
+            ps.setString(4, mascota.getRaza());
             ps.setDouble(5, mascota.getPeso());
-            ps.setString(6, mascota.getVacuna());
-            ps.setInt(7, mascota.getEdad());
+            ps.setString(6, mascota.getSexo());
+            ps.setString(7, mascota.getVacuna());
             ps.setInt(8, mascota.getIdCliente());
             
             ps.execute();
@@ -61,7 +61,15 @@ public class MascotasDAO {
     
     public List<MascotasPOJO> listarMascotas() {
         List<MascotasPOJO> listaMascotas = new ArrayList<>();
-        String sql = "SELECT * FROM mascotas";
+        String sql = """
+                     SELECT
+                        m.id_mascota, m.nombre, m.especie, m.edad,
+                        m.raza, m.peso, m.sexo, m.vacuna, c.id_cliente,
+                        c.nombre AS nombre_cliente
+                     FROM mascotas AS m
+                     INNER JOIN clientes AS c
+                        ON m.id_cliente = c.id_cliente
+                     """;
         
         try {
             con = cn.getConnection();
@@ -74,12 +82,13 @@ public class MascotasDAO {
                 mascota.setIdMascota(rs.getInt("id_mascota"));
                 mascota.setNombre(rs.getString("nombre"));
                 mascota.setEspecie(rs.getString("especie"));
-                mascota.setRaza(rs.getString("raza"));
-                mascota.setSexo(rs.getString("sexo"));
-                mascota.setPeso(rs.getDouble("peso"));
-                mascota.setVacuna(rs.getString("vacuna"));
                 mascota.setEdad(rs.getInt("edad"));
+                mascota.setRaza(rs.getString("raza"));
+                mascota.setPeso(rs.getDouble("peso"));
+                mascota.setSexo(rs.getString("sexo"));
+                mascota.setVacuna(rs.getString("vacuna"));
                 mascota.setIdCliente(rs.getInt("id_cliente"));
+                mascota.setNombreCliente(rs.getString("nombre_cliente"));
                 
                 listaMascotas.add(mascota);
             } 
@@ -149,5 +158,22 @@ public class MascotasDAO {
                 JOptionPane.showMessageDialog(null, e.toString());
             }
         }
+    }
+    
+    public int contarTotal() {
+        String sql = "SELECT COUNT(*) FROM mascotas";
+        
+        try {
+            con = cn.getConnection();
+            ps = con.prepareStatement(sql);
+            rs = ps.executeQuery();
+            
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, e.toString());
+        }
+        return 0;
     }
 }

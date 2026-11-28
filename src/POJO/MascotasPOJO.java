@@ -4,26 +4,28 @@ public class MascotasPOJO {
     int idMascota;
     String nombre;
     String especie;
-    String raza;
-    String sexo;
-    double peso;
-    String vacuna;
     int edad;
+    String raza;
+    double peso;
+    String sexo;
+    String vacuna;
     int idCliente;
+    String nombreCliente;
 
     public MascotasPOJO() {
     }
 
-    public MascotasPOJO(int idMascota, String nombre, String especie, String raza, String sexo, double peso, String vacuna, int edad, int idCliente) {
+    public MascotasPOJO(int idMascota, String nombre, String especie, int edad, String raza, double peso, String sexo, String vacuna, int idCliente, String nombreCliente) {
         this.idMascota = idMascota;
         this.nombre = nombre;
         this.especie = especie;
-        this.raza = raza;
-        this.sexo = sexo;
-        this.peso = peso;
-        this.vacuna = vacuna;
         this.edad = edad;
+        this.raza = raza;
+        this.peso = peso;
+        this.sexo = sexo;
+        this.vacuna = vacuna;
         this.idCliente = idCliente;
+        this.nombreCliente = nombreCliente;
     }
 
     public int getIdMascota() {
@@ -96,6 +98,14 @@ public class MascotasPOJO {
 
     public void setIdCliente(int idCliente) {
         this.idCliente = idCliente;
+    }
+
+    public String getNombreCliente() {
+        return nombreCliente;
+    }
+
+    public void setNombreCliente(String nombreCliente) {
+        this.nombreCliente = nombreCliente;
     }
     
     @Override

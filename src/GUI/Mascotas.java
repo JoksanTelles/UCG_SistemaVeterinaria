@@ -12,6 +12,7 @@ public class Mascotas extends javax.swing.JFrame {
     
     MascotasDAO mascotasDAO = new MascotasDAO();
     DefaultTableModel modelo;
+    List<MascotasPOJO> listaMascotas;
     int estado = 1;
     int id_actual = -1;
 
@@ -24,25 +25,34 @@ public class Mascotas extends javax.swing.JFrame {
         inicializarEspecies();
         cargarClientesComboBox();
         listarMascotas();
+        mostrarRegistros();
+    }
+    
+    public void mostrarRegistros() {
+        if (mascotasDAO.contarTotal() == 1) {
+            jlTotalRegistros.setText(mascotasDAO.contarTotal() + " registro");
+        } else {
+            jlTotalRegistros.setText(mascotasDAO.contarTotal() + " registros");
+        }
     }
     
     public void listarMascotas() {
-        List<MascotasPOJO> mascota = mascotasDAO.listarMascotas();
+        listaMascotas = mascotasDAO.listarMascotas();
         modelo = (DefaultTableModel) TablaMascotas.getModel();
         modelo.setRowCount(0);
 
-        for (int i = 0; i< mascota.size(); i++) {
+        for (int i = 0; i< listaMascotas.size(); i++) {
             Object[] fila = new Object[9];
             
-            fila[0] = mascota.get(i).getIdMascota();
-            fila[1] = mascota.get(i).getNombre();
-            fila[2] = mascota.get(i).getEspecie();
-            fila[3] = mascota.get(i).getRaza();
-            fila[4] = mascota.get(i).getSexo();
-            fila[5] = mascota.get(i).getPeso();
-            fila[6] = mascota.get(i).getVacuna();
-            fila[7] = mascota.get(i).getEdad();
-            fila[8] = mascota.get(i).getIdCliente();
+            fila[0] = listaMascotas.get(i).getIdMascota();
+            fila[1] = listaMascotas.get(i).getNombre();
+            fila[2] = listaMascotas.get(i).getEspecie();
+            fila[3] = listaMascotas.get(i).getEdad();
+            fila[4] = listaMascotas.get(i).getRaza();
+            fila[5] = listaMascotas.get(i).getPeso();
+            fila[6] = listaMascotas.get(i).getSexo();
+            fila[7] = listaMascotas.get(i).getVacuna();
+            fila[8] = listaMascotas.get(i).getNombreCliente();
             
             modelo.addRow(fila);
         }
@@ -203,7 +213,7 @@ public class Mascotas extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         TablaMascotas = new javax.swing.JTable();
         TableFooter = new javax.swing.JPanel();
-        jLabel5 = new javax.swing.JLabel();
+        jlTotalRegistros = new javax.swing.JLabel();
         jPanel10 = new javax.swing.JPanel();
         jPanel7 = new javax.swing.JPanel();
         btnEditar = new javax.swing.JButton();
@@ -686,11 +696,11 @@ public class Mascotas extends javax.swing.JFrame {
         TableFooter.setOpaque(false);
         TableFooter.setLayout(new javax.swing.BoxLayout(TableFooter, javax.swing.BoxLayout.LINE_AXIS));
 
-        jLabel5.setForeground(new java.awt.Color(89, 79, 66));
-        jLabel5.setText("23 registros");
-        jLabel5.setAlignmentX(0.5F);
-        jLabel5.setMaximumSize(new java.awt.Dimension(37000, 16));
-        TableFooter.add(jLabel5);
+        jlTotalRegistros.setForeground(new java.awt.Color(89, 79, 66));
+        jlTotalRegistros.setText("23 registros");
+        jlTotalRegistros.setAlignmentX(0.5F);
+        jlTotalRegistros.setMaximumSize(new java.awt.Dimension(37000, 16));
+        TableFooter.add(jlTotalRegistros);
 
         jPanel10.setMaximumSize(new java.awt.Dimension(240, 32));
         jPanel10.setMinimumSize(new java.awt.Dimension(240, 32));
@@ -906,11 +916,11 @@ public class Mascotas extends javax.swing.JFrame {
         MascotasPOJO mascota = new MascotasPOJO();
         mascota.setNombre(nombre);
         mascota.setEspecie(especie);
-        mascota.setRaza(raza);
-        mascota.setSexo(sexo);
-        mascota.setPeso(peso);
-        mascota.setVacuna(vacuna);
         mascota.setEdad(edad);
+        mascota.setRaza(raza);
+        mascota.setPeso(peso);
+        mascota.setSexo(sexo);
+        mascota.setVacuna(vacuna);
         mascota.setIdCliente(idCliente);
 
         if (estado == 1) {
@@ -920,12 +930,13 @@ public class Mascotas extends javax.swing.JFrame {
                 listarMascotas();
             }
         } else {
-            // Modo Editar (utiliza el id_actual que guardó btnEditar)
             mascota.setIdMascota(id_actual);
+            
             if (mascotasDAO.modificarMascota(mascota)) {
                 JOptionPane.showMessageDialog(this, "Mascota actualizada correctamente.");
-                limpiarCampos(); // limpiarCampos() ya regresa estado a 1 e id_actual a -1
+                limpiarCampos();
                 listarMascotas();
+                mostrarRegistros();
             }
         }
     }//GEN-LAST:event_btnCrearRegistroActionPerformed
@@ -947,16 +958,17 @@ public class Mascotas extends javax.swing.JFrame {
 
         jtfNombre.setText(TablaMascotas.getValueAt(fila, 1).toString());
         cbEspecie.setSelectedItem(TablaMascotas.getValueAt(fila, 2).toString());
-        cbRaza.setSelectedItem(TablaMascotas.getValueAt(fila, 3).toString());
-        cbSexo.setSelectedItem(TablaMascotas.getValueAt(fila, 4).toString());
+        spinEdad.setValue(Integer.parseInt(TablaMascotas.getValueAt(fila, 3).toString()));
+        cbRaza.setSelectedItem(TablaMascotas.getValueAt(fila, 4).toString());
         jtfPeso.setText(TablaMascotas.getValueAt(fila, 5).toString());
-        cbVacuna.setSelectedItem(TablaMascotas.getValueAt(fila, 6).toString());
-        spinEdad.setValue(Integer.parseInt(TablaMascotas.getValueAt(fila, 7).toString()));
-        
-        int idClienteTab = Integer.parseInt(TablaMascotas.getValueAt(fila, 8).toString());
+        cbSexo.setSelectedItem(TablaMascotas.getValueAt(fila, 6).toString());
+        cbVacuna.setSelectedItem(TablaMascotas.getValueAt(fila, 7).toString());
+        int idClienteReal = listaMascotas.get(fila).getIdCliente();
+
         for (int i = 0; i < cbCliente.getItemCount(); i++) {
-            ClientesPOJO cli = (ClientesPOJO) cbCliente.getItemAt(i);
-            if (cli.getIdCliente() == idClienteTab) {
+            ClientesPOJO cliente = cbCliente.getItemAt(i);
+
+            if (cliente.getIdCliente() == idClienteReal) {
                 cbCliente.setSelectedIndex(i);
                 break;
             }
@@ -989,8 +1001,9 @@ public class Mascotas extends javax.swing.JFrame {
         // 4. Si el usuario confirma (presiona Sí)
         if (confirmacion == JOptionPane.YES_OPTION) {
             if (mascotasDAO.eliminarMascota(idEliminar)) {
-                limpiarCampos();   // Restablece los formularios por si estaba cargado en edición
-                listarMascotas();  // Vuelve a consultar la base de datos y refresca la tabla
+                limpiarCampos();
+                listarMascotas();
+                mostrarRegistros();
             }
         }
     }//GEN-LAST:event_btnEliminarActionPerformed
@@ -1071,7 +1084,6 @@ public class Mascotas extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel10;
     private javax.swing.JPanel jPanel11;
@@ -1104,6 +1116,7 @@ public class Mascotas extends javax.swing.JFrame {
     private javax.swing.JLabel jlNombre5;
     private javax.swing.JLabel jlNombre6;
     private javax.swing.JLabel jlNombre8;
+    private javax.swing.JLabel jlTotalRegistros;
     private javax.swing.JTextField jtfNombre;
     private javax.swing.JTextField jtfPeso;
     private javax.swing.JSpinner spinEdad;
