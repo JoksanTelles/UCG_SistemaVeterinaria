@@ -24,14 +24,6 @@ public class Inicio extends javax.swing.JFrame {
         CardContainerLayout = new javax.swing.JPanel();
         SpaceTopCardContainer = new javax.swing.JPanel();
         CardLayoutPart1 = new javax.swing.JPanel();
-        CardCitas = new javax.swing.JPanel();
-        CardBorder = new javax.swing.JPanel();
-        CardContent = new javax.swing.JPanel();
-        CardTitle = new javax.swing.JPanel();
-        CardIconCitas = new javax.swing.JLabel();
-        CardTitleCitas = new javax.swing.JLabel();
-        CardDescription = new javax.swing.JLabel();
-        BtnVerCitas = new javax.swing.JButton();
         CardClientes = new javax.swing.JPanel();
         CardBorder1 = new javax.swing.JPanel();
         CardContent1 = new javax.swing.JPanel();
@@ -49,14 +41,6 @@ public class Inicio extends javax.swing.JFrame {
         CardDescription2 = new javax.swing.JLabel();
         BtnVerMascotas = new javax.swing.JButton();
         CardLayoutPart2 = new javax.swing.JPanel();
-        CardConsultas = new javax.swing.JPanel();
-        CardBorder4 = new javax.swing.JPanel();
-        CardContent4 = new javax.swing.JPanel();
-        CardTitle4 = new javax.swing.JPanel();
-        CardIconCitas4 = new javax.swing.JLabel();
-        CardTitleCitas4 = new javax.swing.JLabel();
-        CardDescription4 = new javax.swing.JLabel();
-        BtnVerConsultas = new javax.swing.JButton();
         CardServicios = new javax.swing.JPanel();
         CardBorder6 = new javax.swing.JPanel();
         CardContent6 = new javax.swing.JPanel();
@@ -65,6 +49,14 @@ public class Inicio extends javax.swing.JFrame {
         CardTitleCitas6 = new javax.swing.JLabel();
         CardDescription6 = new javax.swing.JLabel();
         BtnVerServicios = new javax.swing.JButton();
+        CardCitas = new javax.swing.JPanel();
+        CardBorder = new javax.swing.JPanel();
+        CardContent = new javax.swing.JPanel();
+        CardTitle = new javax.swing.JPanel();
+        CardIconCitas = new javax.swing.JLabel();
+        CardTitleCitas = new javax.swing.JLabel();
+        CardDescription = new javax.swing.JLabel();
+        BtnVerCitas = new javax.swing.JButton();
         SpaceBottomCardContainer = new javax.swing.JPanel();
         Footer = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
@@ -74,9 +66,10 @@ public class Inicio extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMinimumSize(new java.awt.Dimension(1080, 640));
+        setPreferredSize(new java.awt.Dimension(1080, 640));
 
         MainContent.setBackground(new java.awt.Color(251, 250, 249));
-        MainContent.setAlignmentX(0.5F);
+        MainContent.setPreferredSize(new java.awt.Dimension(1080, 640));
         MainContent.setLayout(new javax.swing.BoxLayout(MainContent, javax.swing.BoxLayout.Y_AXIS));
 
         Header.setBorder(javax.swing.BorderFactory.createEmptyBorder(64, 0, 0, 0));
@@ -105,7 +98,7 @@ public class Inicio extends javax.swing.JFrame {
         SpaceTopCardContainer.setLayout(SpaceTopCardContainerLayout);
         SpaceTopCardContainerLayout.setHorizontalGroup(
             SpaceTopCardContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1142, Short.MAX_VALUE)
+            .addGap(0, 1080, Short.MAX_VALUE)
         );
         SpaceTopCardContainerLayout.setVerticalGroup(
             SpaceTopCardContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -116,65 +109,6 @@ public class Inicio extends javax.swing.JFrame {
 
         CardLayoutPart1.setOpaque(false);
         CardLayoutPart1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 8, 8));
-
-        CardCitas.setBackground(new java.awt.Color(255, 255, 255));
-        CardCitas.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(215, 210, 208), 1, true));
-        CardCitas.setMinimumSize(new java.awt.Dimension(24, 120));
-        CardCitas.setPreferredSize(new java.awt.Dimension(240, 140));
-        CardCitas.setLayout(new javax.swing.BoxLayout(CardCitas, javax.swing.BoxLayout.LINE_AXIS));
-
-        CardBorder.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 16, 16, 16));
-        CardBorder.setMinimumSize(new java.awt.Dimension(240, 120));
-        CardBorder.setOpaque(false);
-        CardBorder.setPreferredSize(new java.awt.Dimension(240, 120));
-        CardBorder.setLayout(new javax.swing.BoxLayout(CardBorder, javax.swing.BoxLayout.Y_AXIS));
-
-        CardContent.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 16, 0));
-        CardContent.setOpaque(false);
-        CardContent.setLayout(new javax.swing.BoxLayout(CardContent, javax.swing.BoxLayout.Y_AXIS));
-
-        CardTitle.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 4, 0));
-        CardTitle.setMaximumSize(new java.awt.Dimension(67000, 30));
-        CardTitle.setOpaque(false);
-        CardTitle.setLayout(new javax.swing.BoxLayout(CardTitle, javax.swing.BoxLayout.X_AXIS));
-
-        CardIconCitas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/IconCitas.png"))); // NOI18N
-        CardIconCitas.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 8));
-        CardTitle.add(CardIconCitas);
-
-        CardTitleCitas.setFont(new java.awt.Font("Segoe UI Semibold", 0, 16)); // NOI18N
-        CardTitleCitas.setText("Citas");
-        CardTitleCitas.setBorder(javax.swing.BorderFactory.createEmptyBorder(2, 0, 0, 0));
-        CardTitle.add(CardTitleCitas);
-
-        CardContent.add(CardTitle);
-
-        CardDescription.setForeground(new java.awt.Color(121, 109, 104));
-        CardDescription.setText("Registrar citas médicas.");
-        CardDescription.setAlignmentX(0.5F);
-        CardDescription.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 32, 0, 0));
-        CardDescription.setMaximumSize(new java.awt.Dimension(17100, 16));
-        CardContent.add(CardDescription);
-
-        CardBorder.add(CardContent);
-
-        BtnVerCitas.setBackground(new java.awt.Color(242, 241, 241));
-        BtnVerCitas.setFont(new java.awt.Font("Segoe UI Semibold", 0, 13)); // NOI18N
-        BtnVerCitas.setForeground(new java.awt.Color(89, 79, 76));
-        BtnVerCitas.setText("Ver citas");
-        BtnVerCitas.setAlignmentX(0.5F);
-        BtnVerCitas.setBorderPainted(false);
-        BtnVerCitas.setFocusPainted(false);
-        BtnVerCitas.setFocusable(false);
-        BtnVerCitas.setMaximumSize(new java.awt.Dimension(75000, 36));
-        BtnVerCitas.setMinimumSize(new java.awt.Dimension(75, 36));
-        BtnVerCitas.setPreferredSize(new java.awt.Dimension(75, 36));
-        BtnVerCitas.addActionListener(this::BtnVerCitasActionPerformed);
-        CardBorder.add(BtnVerCitas);
-
-        CardCitas.add(CardBorder);
-
-        CardLayoutPart1.add(CardCitas);
 
         CardClientes.setBackground(new java.awt.Color(255, 255, 255));
         CardClientes.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(215, 210, 208), 1, true));
@@ -299,65 +233,6 @@ public class Inicio extends javax.swing.JFrame {
         CardLayoutPart2.setOpaque(false);
         CardLayoutPart2.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 8, 8));
 
-        CardConsultas.setBackground(new java.awt.Color(255, 255, 255));
-        CardConsultas.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(215, 210, 208), 1, true));
-        CardConsultas.setMinimumSize(new java.awt.Dimension(24, 120));
-        CardConsultas.setPreferredSize(new java.awt.Dimension(240, 140));
-        CardConsultas.setLayout(new javax.swing.BoxLayout(CardConsultas, javax.swing.BoxLayout.LINE_AXIS));
-
-        CardBorder4.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 16, 16, 16));
-        CardBorder4.setMinimumSize(new java.awt.Dimension(240, 120));
-        CardBorder4.setOpaque(false);
-        CardBorder4.setPreferredSize(new java.awt.Dimension(240, 120));
-        CardBorder4.setLayout(new javax.swing.BoxLayout(CardBorder4, javax.swing.BoxLayout.Y_AXIS));
-
-        CardContent4.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 16, 0));
-        CardContent4.setOpaque(false);
-        CardContent4.setLayout(new javax.swing.BoxLayout(CardContent4, javax.swing.BoxLayout.Y_AXIS));
-
-        CardTitle4.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 4, 0));
-        CardTitle4.setMaximumSize(new java.awt.Dimension(67000, 30));
-        CardTitle4.setOpaque(false);
-        CardTitle4.setLayout(new javax.swing.BoxLayout(CardTitle4, javax.swing.BoxLayout.X_AXIS));
-
-        CardIconCitas4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/IconConsultas.png"))); // NOI18N
-        CardIconCitas4.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 8));
-        CardTitle4.add(CardIconCitas4);
-
-        CardTitleCitas4.setFont(new java.awt.Font("Segoe UI Semibold", 0, 16)); // NOI18N
-        CardTitleCitas4.setText("Consultas");
-        CardTitleCitas4.setBorder(javax.swing.BorderFactory.createEmptyBorder(2, 0, 0, 0));
-        CardTitle4.add(CardTitleCitas4);
-
-        CardContent4.add(CardTitle4);
-
-        CardDescription4.setForeground(new java.awt.Color(121, 109, 104));
-        CardDescription4.setText("Verificar consultas.");
-        CardDescription4.setAlignmentX(0.5F);
-        CardDescription4.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 32, 0, 0));
-        CardDescription4.setMaximumSize(new java.awt.Dimension(17100, 16));
-        CardContent4.add(CardDescription4);
-
-        CardBorder4.add(CardContent4);
-
-        BtnVerConsultas.setBackground(new java.awt.Color(242, 241, 241));
-        BtnVerConsultas.setFont(new java.awt.Font("Segoe UI Semibold", 0, 13)); // NOI18N
-        BtnVerConsultas.setForeground(new java.awt.Color(89, 79, 76));
-        BtnVerConsultas.setText("Ver consultas");
-        BtnVerConsultas.setAlignmentX(0.5F);
-        BtnVerConsultas.setBorderPainted(false);
-        BtnVerConsultas.setFocusPainted(false);
-        BtnVerConsultas.setFocusable(false);
-        BtnVerConsultas.setMaximumSize(new java.awt.Dimension(75000, 36));
-        BtnVerConsultas.setMinimumSize(new java.awt.Dimension(75, 36));
-        BtnVerConsultas.setPreferredSize(new java.awt.Dimension(75, 36));
-        BtnVerConsultas.addActionListener(this::BtnVerConsultasActionPerformed);
-        CardBorder4.add(BtnVerConsultas);
-
-        CardConsultas.add(CardBorder4);
-
-        CardLayoutPart2.add(CardConsultas);
-
         CardServicios.setBackground(new java.awt.Color(255, 255, 255));
         CardServicios.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(215, 210, 208), 1, true));
         CardServicios.setMinimumSize(new java.awt.Dimension(24, 120));
@@ -417,6 +292,65 @@ public class Inicio extends javax.swing.JFrame {
 
         CardLayoutPart2.add(CardServicios);
 
+        CardCitas.setBackground(new java.awt.Color(255, 255, 255));
+        CardCitas.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(215, 210, 208), 1, true));
+        CardCitas.setMinimumSize(new java.awt.Dimension(24, 120));
+        CardCitas.setPreferredSize(new java.awt.Dimension(240, 140));
+        CardCitas.setLayout(new javax.swing.BoxLayout(CardCitas, javax.swing.BoxLayout.LINE_AXIS));
+
+        CardBorder.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 16, 16, 16));
+        CardBorder.setMinimumSize(new java.awt.Dimension(240, 120));
+        CardBorder.setOpaque(false);
+        CardBorder.setPreferredSize(new java.awt.Dimension(240, 120));
+        CardBorder.setLayout(new javax.swing.BoxLayout(CardBorder, javax.swing.BoxLayout.Y_AXIS));
+
+        CardContent.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 16, 0));
+        CardContent.setOpaque(false);
+        CardContent.setLayout(new javax.swing.BoxLayout(CardContent, javax.swing.BoxLayout.Y_AXIS));
+
+        CardTitle.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 4, 0));
+        CardTitle.setMaximumSize(new java.awt.Dimension(67000, 30));
+        CardTitle.setOpaque(false);
+        CardTitle.setLayout(new javax.swing.BoxLayout(CardTitle, javax.swing.BoxLayout.X_AXIS));
+
+        CardIconCitas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/IconCitas.png"))); // NOI18N
+        CardIconCitas.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 8));
+        CardTitle.add(CardIconCitas);
+
+        CardTitleCitas.setFont(new java.awt.Font("Segoe UI Semibold", 0, 16)); // NOI18N
+        CardTitleCitas.setText("Citas");
+        CardTitleCitas.setBorder(javax.swing.BorderFactory.createEmptyBorder(2, 0, 0, 0));
+        CardTitle.add(CardTitleCitas);
+
+        CardContent.add(CardTitle);
+
+        CardDescription.setForeground(new java.awt.Color(121, 109, 104));
+        CardDescription.setText("Registrar citas médicas.");
+        CardDescription.setAlignmentX(0.5F);
+        CardDescription.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 32, 0, 0));
+        CardDescription.setMaximumSize(new java.awt.Dimension(17100, 16));
+        CardContent.add(CardDescription);
+
+        CardBorder.add(CardContent);
+
+        BtnVerCitas.setBackground(new java.awt.Color(242, 241, 241));
+        BtnVerCitas.setFont(new java.awt.Font("Segoe UI Semibold", 0, 13)); // NOI18N
+        BtnVerCitas.setForeground(new java.awt.Color(89, 79, 76));
+        BtnVerCitas.setText("Ver citas");
+        BtnVerCitas.setAlignmentX(0.5F);
+        BtnVerCitas.setBorderPainted(false);
+        BtnVerCitas.setFocusPainted(false);
+        BtnVerCitas.setFocusable(false);
+        BtnVerCitas.setMaximumSize(new java.awt.Dimension(75000, 36));
+        BtnVerCitas.setMinimumSize(new java.awt.Dimension(75, 36));
+        BtnVerCitas.setPreferredSize(new java.awt.Dimension(75, 36));
+        BtnVerCitas.addActionListener(this::BtnVerCitasActionPerformed);
+        CardBorder.add(BtnVerCitas);
+
+        CardCitas.add(CardBorder);
+
+        CardLayoutPart2.add(CardCitas);
+
         CardContainerLayout.add(CardLayoutPart2);
 
         SpaceBottomCardContainer.setOpaque(false);
@@ -425,7 +359,7 @@ public class Inicio extends javax.swing.JFrame {
         SpaceBottomCardContainer.setLayout(SpaceBottomCardContainerLayout);
         SpaceBottomCardContainerLayout.setHorizontalGroup(
             SpaceBottomCardContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1142, Short.MAX_VALUE)
+            .addGap(0, 1080, Short.MAX_VALUE)
         );
         SpaceBottomCardContainerLayout.setVerticalGroup(
             SpaceBottomCardContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -514,13 +448,6 @@ public class Inicio extends javax.swing.JFrame {
         citas.setVisible(true);
     }//GEN-LAST:event_BtnVerCitasActionPerformed
 
-    private void BtnVerConsultasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnVerConsultasActionPerformed
-        // TODO add your handling code here:
-        this.setVisible(false);
-        Consultas consultas = new Consultas();
-        consultas.setVisible(true);
-    }//GEN-LAST:event_BtnVerConsultasActionPerformed
-
     private void BtnVerServiciosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnVerServiciosActionPerformed
         // TODO add your handling code here:
         this.setVisible(false);
@@ -546,32 +473,26 @@ public class Inicio extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton BtnVerCitas;
     private javax.swing.JButton BtnVerClientes;
-    private javax.swing.JButton BtnVerConsultas;
     private javax.swing.JButton BtnVerMascotas;
     private javax.swing.JButton BtnVerServicios;
     private javax.swing.JPanel CardBorder;
     private javax.swing.JPanel CardBorder1;
     private javax.swing.JPanel CardBorder2;
-    private javax.swing.JPanel CardBorder4;
     private javax.swing.JPanel CardBorder6;
     private javax.swing.JPanel CardCitas;
     private javax.swing.JPanel CardClientes;
-    private javax.swing.JPanel CardConsultas;
     private javax.swing.JPanel CardContainerLayout;
     private javax.swing.JPanel CardContent;
     private javax.swing.JPanel CardContent1;
     private javax.swing.JPanel CardContent2;
-    private javax.swing.JPanel CardContent4;
     private javax.swing.JPanel CardContent6;
     private javax.swing.JLabel CardDescription;
     private javax.swing.JLabel CardDescription1;
     private javax.swing.JLabel CardDescription2;
-    private javax.swing.JLabel CardDescription4;
     private javax.swing.JLabel CardDescription6;
     private javax.swing.JLabel CardIconCitas;
     private javax.swing.JLabel CardIconCitas1;
     private javax.swing.JLabel CardIconCitas2;
-    private javax.swing.JLabel CardIconCitas4;
     private javax.swing.JLabel CardIconCitas6;
     private javax.swing.JPanel CardLayoutPart1;
     private javax.swing.JPanel CardLayoutPart2;
@@ -580,12 +501,10 @@ public class Inicio extends javax.swing.JFrame {
     private javax.swing.JPanel CardTitle;
     private javax.swing.JPanel CardTitle1;
     private javax.swing.JPanel CardTitle2;
-    private javax.swing.JPanel CardTitle4;
     private javax.swing.JPanel CardTitle6;
     private javax.swing.JLabel CardTitleCitas;
     private javax.swing.JLabel CardTitleCitas1;
     private javax.swing.JLabel CardTitleCitas2;
-    private javax.swing.JLabel CardTitleCitas4;
     private javax.swing.JLabel CardTitleCitas6;
     private javax.swing.JPanel Footer;
     private javax.swing.JPanel FooterLinks;

@@ -23,14 +23,11 @@ public class Login extends javax.swing.JFrame {
 
         MainContent = new javax.swing.JPanel();
         jPanel1 = new javax.swing.JPanel();
-        Header = new javax.swing.JPanel();
-        SpaceTopCardContainer2 = new javax.swing.JPanel();
+        CardContainerLayout = new javax.swing.JPanel();
+        SpaceTopCardContainer = new javax.swing.JPanel();
         Logo = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
         HeaderDescription = new javax.swing.JLabel();
-        SpaceTopCardContainer1 = new javax.swing.JPanel();
-        CardContainerLayout = new javax.swing.JPanel();
-        SpaceTopCardContainer = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
         jtfEmail = new javax.swing.JTextField();
@@ -46,71 +43,16 @@ public class Login extends javax.swing.JFrame {
         btnSoporte = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(1142, 656));
+        setMaximumSize(new java.awt.Dimension(640, 2147483647));
+        setPreferredSize(new java.awt.Dimension(640, 656));
 
         MainContent.setBackground(new java.awt.Color(251, 250, 249));
-        MainContent.setMinimumSize(new java.awt.Dimension(1142, 638));
-        MainContent.setPreferredSize(new java.awt.Dimension(1142, 638));
+        MainContent.setMinimumSize(new java.awt.Dimension(640, 638));
+        MainContent.setPreferredSize(new java.awt.Dimension(640, 638));
         MainContent.setLayout(new javax.swing.BoxLayout(MainContent, javax.swing.BoxLayout.Y_AXIS));
 
         jPanel1.setOpaque(false);
-        jPanel1.setLayout(new java.awt.GridLayout());
-
-        Header.setBackground(new java.awt.Color(237, 142, 54));
-        Header.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 0));
-        Header.setLayout(new javax.swing.BoxLayout(Header, javax.swing.BoxLayout.Y_AXIS));
-
-        SpaceTopCardContainer2.setOpaque(false);
-
-        javax.swing.GroupLayout SpaceTopCardContainer2Layout = new javax.swing.GroupLayout(SpaceTopCardContainer2);
-        SpaceTopCardContainer2.setLayout(SpaceTopCardContainer2Layout);
-        SpaceTopCardContainer2Layout.setHorizontalGroup(
-            SpaceTopCardContainer2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 571, Short.MAX_VALUE)
-        );
-        SpaceTopCardContainer2Layout.setVerticalGroup(
-            SpaceTopCardContainer2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
-        );
-
-        Header.add(SpaceTopCardContainer2);
-
-        Logo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/LogoVerticalOnDark.png"))); // NOI18N
-        Logo.setAlignmentX(0.5F);
-        Header.add(Logo);
-
-        jLabel1.setFont(new java.awt.Font("Segoe UI Light", 0, 36)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel1.setText("Inicio de Sesión");
-        jLabel1.setAlignmentX(0.5F);
-        jLabel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(24, 0, 0, 0));
-        jLabel1.setMaximumSize(new java.awt.Dimension(95000, 80));
-        Header.add(jLabel1);
-
-        HeaderDescription.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
-        HeaderDescription.setForeground(new java.awt.Color(255, 255, 204));
-        HeaderDescription.setText("Ingresa tus datos para iniciar sesión.");
-        HeaderDescription.setAlignmentX(0.5F);
-        HeaderDescription.setBorder(javax.swing.BorderFactory.createEmptyBorder(24, 0, 0, 0));
-        Header.add(HeaderDescription);
-
-        SpaceTopCardContainer1.setOpaque(false);
-
-        javax.swing.GroupLayout SpaceTopCardContainer1Layout = new javax.swing.GroupLayout(SpaceTopCardContainer1);
-        SpaceTopCardContainer1.setLayout(SpaceTopCardContainer1Layout);
-        SpaceTopCardContainer1Layout.setHorizontalGroup(
-            SpaceTopCardContainer1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 571, Short.MAX_VALUE)
-        );
-        SpaceTopCardContainer1Layout.setVerticalGroup(
-            SpaceTopCardContainer1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 0, Short.MAX_VALUE)
-        );
-
-        Header.add(SpaceTopCardContainer1);
-
-        jPanel1.add(Header);
+        jPanel1.setLayout(new java.awt.GridLayout(1, 0));
 
         CardContainerLayout.setBorder(javax.swing.BorderFactory.createEmptyBorder(40, 40, 40, 40));
         CardContainerLayout.setOpaque(false);
@@ -122,7 +64,7 @@ public class Login extends javax.swing.JFrame {
         SpaceTopCardContainer.setLayout(SpaceTopCardContainerLayout);
         SpaceTopCardContainerLayout.setHorizontalGroup(
             SpaceTopCardContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 491, Short.MAX_VALUE)
+            .addGap(0, 560, Short.MAX_VALUE)
         );
         SpaceTopCardContainerLayout.setVerticalGroup(
             SpaceTopCardContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -130,6 +72,27 @@ public class Login extends javax.swing.JFrame {
         );
 
         CardContainerLayout.add(SpaceTopCardContainer);
+
+        Logo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/LogoVertical.png"))); // NOI18N
+        Logo.setAlignmentX(0.5F);
+        CardContainerLayout.add(Logo);
+
+        jLabel1.setBackground(new java.awt.Color(0, 0, 0));
+        jLabel1.setFont(new java.awt.Font("Segoe UI Light", 0, 36)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(51, 51, 51));
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel1.setText("Inicio de Sesión");
+        jLabel1.setAlignmentX(0.5F);
+        jLabel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 0, 8, 0));
+        jLabel1.setMaximumSize(new java.awt.Dimension(95000, 80));
+        CardContainerLayout.add(jLabel1);
+
+        HeaderDescription.setFont(new java.awt.Font("Segoe UI", 0, 15)); // NOI18N
+        HeaderDescription.setForeground(new java.awt.Color(153, 153, 153));
+        HeaderDescription.setText("Ingresa tus datos para iniciar sesión.");
+        HeaderDescription.setAlignmentX(0.5F);
+        HeaderDescription.setBorder(javax.swing.BorderFactory.createEmptyBorder(4, 0, 16, 0));
+        CardContainerLayout.add(HeaderDescription);
 
         jPanel2.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 12, 0));
         jPanel2.setMaximumSize(new java.awt.Dimension(2147483647, 88));
@@ -181,7 +144,6 @@ public class Login extends javax.swing.JFrame {
         btnIniciarSesion.setBorderPainted(false);
         btnIniciarSesion.setDefaultCapable(false);
         btnIniciarSesion.setFocusPainted(false);
-        btnIniciarSesion.setFocusTraversalKeysEnabled(false);
         btnIniciarSesion.setFocusable(false);
         btnIniciarSesion.setMargin(new java.awt.Insets(8, 16, 8, 16));
         btnIniciarSesion.setMaximumSize(new java.awt.Dimension(77000, 35));
@@ -196,7 +158,7 @@ public class Login extends javax.swing.JFrame {
         SpaceBottomCardContainer.setLayout(SpaceBottomCardContainerLayout);
         SpaceBottomCardContainerLayout.setHorizontalGroup(
             SpaceBottomCardContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 491, Short.MAX_VALUE)
+            .addGap(0, 560, Short.MAX_VALUE)
         );
         SpaceBottomCardContainerLayout.setVerticalGroup(
             SpaceBottomCardContainerLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -260,7 +222,7 @@ public class Login extends javax.swing.JFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(MainContent, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(MainContent, javax.swing.GroupLayout.DEFAULT_SIZE, 680, Short.MAX_VALUE)
         );
 
         pack();
@@ -306,14 +268,11 @@ public class Login extends javax.swing.JFrame {
     private javax.swing.JPanel CardContainerLayout;
     private javax.swing.JPanel Footer;
     private javax.swing.JPanel FooterLinks;
-    private javax.swing.JPanel Header;
     private javax.swing.JLabel HeaderDescription;
     private javax.swing.JLabel Logo;
     private javax.swing.JPanel MainContent;
     private javax.swing.JPanel SpaceBottomCardContainer;
     private javax.swing.JPanel SpaceTopCardContainer;
-    private javax.swing.JPanel SpaceTopCardContainer1;
-    private javax.swing.JPanel SpaceTopCardContainer2;
     private javax.swing.JButton btnIniciarSesion;
     private javax.swing.JButton btnSaberMas;
     private javax.swing.JButton btnSoporte;

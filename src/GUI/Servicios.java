@@ -63,10 +63,18 @@ public class Servicios extends javax.swing.JFrame {
         LogoIcon = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
-        btnSidebarCitas = new javax.swing.JButton();
+        btnClientes = new javax.swing.JPanel();
         btnSidebarClientes = new javax.swing.JButton();
+        jLabel6 = new javax.swing.JLabel();
+        btnMascotas = new javax.swing.JPanel();
         btnSidebarMascotas = new javax.swing.JButton();
+        jLabel8 = new javax.swing.JLabel();
+        btnServicios = new javax.swing.JPanel();
         btnSidebarServicios = new javax.swing.JButton();
+        jLabel9 = new javax.swing.JLabel();
+        btnCitas = new javax.swing.JPanel();
+        btnSidebarCitas = new javax.swing.JButton();
+        jLabel7 = new javax.swing.JLabel();
         SpaceSidebar = new javax.swing.JLabel();
         Content = new javax.swing.JPanel();
         ContentContainer = new javax.swing.JPanel();
@@ -124,12 +132,13 @@ public class Servicios extends javax.swing.JFrame {
 
         MainContent.setBackground(new java.awt.Color(255, 255, 255));
         MainContent.setMinimumSize(new java.awt.Dimension(1080, 640));
+        MainContent.setPreferredSize(new java.awt.Dimension(1080, 680));
         MainContent.setLayout(new javax.swing.BoxLayout(MainContent, javax.swing.BoxLayout.X_AXIS));
 
         Sidebar.setBackground(new java.awt.Color(255, 255, 255));
-        Sidebar.setMaximumSize(new java.awt.Dimension(56, 32767));
-        Sidebar.setMinimumSize(new java.awt.Dimension(56, 100));
-        Sidebar.setPreferredSize(new java.awt.Dimension(56, 680));
+        Sidebar.setMaximumSize(new java.awt.Dimension(64, 32767));
+        Sidebar.setMinimumSize(new java.awt.Dimension(64, 100));
+        Sidebar.setPreferredSize(new java.awt.Dimension(64, 680));
         Sidebar.setLayout(new javax.swing.BoxLayout(Sidebar, javax.swing.BoxLayout.Y_AXIS));
 
         LogoIcon.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -143,50 +152,122 @@ public class Servicios extends javax.swing.JFrame {
         jPanel1.setOpaque(false);
         jPanel1.setLayout(new java.awt.GridBagLayout());
 
-        jPanel2.setMaximumSize(new java.awt.Dimension(56, 280));
-        jPanel2.setMinimumSize(new java.awt.Dimension(56, 280));
+        jPanel2.setMaximumSize(new java.awt.Dimension(64, 256));
+        jPanel2.setMinimumSize(new java.awt.Dimension(64, 256));
         jPanel2.setOpaque(false);
-        jPanel2.setPreferredSize(new java.awt.Dimension(56, 280));
-        jPanel2.setLayout(new java.awt.GridLayout(5, 1));
+        jPanel2.setPreferredSize(new java.awt.Dimension(64, 256));
+        jPanel2.setLayout(new java.awt.GridLayout(4, 1));
 
-        btnSidebarCitas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/SidebarIcon_Citas.png"))); // NOI18N
-        btnSidebarCitas.setAlignmentX(0.5F);
-        btnSidebarCitas.setBorderPainted(false);
-        btnSidebarCitas.setContentAreaFilled(false);
-        btnSidebarCitas.setFocusPainted(false);
-        btnSidebarCitas.setMargin(new java.awt.Insets(18, 18, 18, 18));
-        btnSidebarCitas.setRolloverIcon(new javax.swing.ImageIcon(getClass().getResource("/img/SidebarIcon_CitasHover.png"))); // NOI18N
-        btnSidebarCitas.addActionListener(this::btnSidebarCitasActionPerformed);
-        jPanel2.add(btnSidebarCitas);
+        btnClientes.setBorder(javax.swing.BorderFactory.createEmptyBorder(4, 4, 4, 4));
+        btnClientes.setAlignmentX(0.5F);
+        btnClientes.setMaximumSize(new java.awt.Dimension(40, 40));
+        btnClientes.setMinimumSize(new java.awt.Dimension(40, 40));
+        btnClientes.setOpaque(false);
+        btnClientes.setLayout(new javax.swing.BoxLayout(btnClientes, javax.swing.BoxLayout.Y_AXIS));
 
         btnSidebarClientes.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/SidebarIcon_Clientes.png"))); // NOI18N
         btnSidebarClientes.setAlignmentX(0.5F);
+        btnSidebarClientes.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 0, 0, 0));
         btnSidebarClientes.setBorderPainted(false);
         btnSidebarClientes.setContentAreaFilled(false);
         btnSidebarClientes.setFocusPainted(false);
-        btnSidebarClientes.setMargin(new java.awt.Insets(18, 18, 18, 18));
+        btnSidebarClientes.setMargin(new java.awt.Insets(0, 0, 0, 0));
         btnSidebarClientes.setRolloverIcon(new javax.swing.ImageIcon(getClass().getResource("/img/SidebarIcon_ClientesHover.png"))); // NOI18N
         btnSidebarClientes.addActionListener(this::btnSidebarClientesActionPerformed);
-        jPanel2.add(btnSidebarClientes);
+        btnClientes.add(btnSidebarClientes);
+
+        jLabel6.setForeground(new java.awt.Color(89, 79, 76));
+        jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel6.setText("Clientes");
+        jLabel6.setAlignmentX(0.5F);
+        jLabel6.setBorder(javax.swing.BorderFactory.createEmptyBorder(4, 0, 0, 0));
+        jLabel6.setMaximumSize(new java.awt.Dimension(37000, 16));
+        btnClientes.add(jLabel6);
+
+        jPanel2.add(btnClientes);
+
+        btnMascotas.setBorder(javax.swing.BorderFactory.createEmptyBorder(4, 4, 4, 4));
+        btnMascotas.setMaximumSize(new java.awt.Dimension(40, 40));
+        btnMascotas.setMinimumSize(new java.awt.Dimension(40, 40));
+        btnMascotas.setOpaque(false);
+        btnMascotas.setLayout(new javax.swing.BoxLayout(btnMascotas, javax.swing.BoxLayout.Y_AXIS));
 
         btnSidebarMascotas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/SidebarIcon_Consultas.png"))); // NOI18N
         btnSidebarMascotas.setAlignmentX(0.5F);
+        btnSidebarMascotas.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 0, 0, 0));
         btnSidebarMascotas.setBorderPainted(false);
         btnSidebarMascotas.setContentAreaFilled(false);
         btnSidebarMascotas.setFocusPainted(false);
-        btnSidebarMascotas.setMargin(new java.awt.Insets(18, 18, 18, 18));
+        btnSidebarMascotas.setMargin(new java.awt.Insets(0, 0, 0, 0));
         btnSidebarMascotas.setRolloverIcon(new javax.swing.ImageIcon(getClass().getResource("/img/SidebarIcon_ConsultasHover.png"))); // NOI18N
         btnSidebarMascotas.addActionListener(this::btnSidebarMascotasActionPerformed);
-        jPanel2.add(btnSidebarMascotas);
+        btnMascotas.add(btnSidebarMascotas);
+
+        jLabel8.setForeground(new java.awt.Color(89, 79, 76));
+        jLabel8.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel8.setText("Mascotas");
+        jLabel8.setAlignmentX(0.5F);
+        jLabel8.setBorder(javax.swing.BorderFactory.createEmptyBorder(4, 0, 0, 0));
+        jLabel8.setMaximumSize(new java.awt.Dimension(37000, 16));
+        btnMascotas.add(jLabel8);
+
+        jPanel2.add(btnMascotas);
+
+        btnServicios.setBorder(javax.swing.BorderFactory.createEmptyBorder(4, 4, 4, 4));
+        btnServicios.setMaximumSize(new java.awt.Dimension(40, 40));
+        btnServicios.setMinimumSize(new java.awt.Dimension(40, 40));
+        btnServicios.setOpaque(false);
+        btnServicios.setLayout(new javax.swing.BoxLayout(btnServicios, javax.swing.BoxLayout.Y_AXIS));
 
         btnSidebarServicios.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/SidebarIcon_Servicios.png"))); // NOI18N
         btnSidebarServicios.setAlignmentX(0.5F);
+        btnSidebarServicios.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 0, 0, 0));
         btnSidebarServicios.setBorderPainted(false);
         btnSidebarServicios.setContentAreaFilled(false);
         btnSidebarServicios.setFocusPainted(false);
-        btnSidebarServicios.setMargin(new java.awt.Insets(18, 18, 18, 18));
+        btnSidebarServicios.setMargin(new java.awt.Insets(0, 0, 0, 0));
         btnSidebarServicios.setRolloverIcon(new javax.swing.ImageIcon(getClass().getResource("/img/SidebarIcon_ServiciosHover.png"))); // NOI18N
-        jPanel2.add(btnSidebarServicios);
+        btnServicios.add(btnSidebarServicios);
+
+        jLabel9.setForeground(new java.awt.Color(89, 79, 76));
+        jLabel9.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel9.setText("Servicios");
+        jLabel9.setAlignmentX(0.5F);
+        jLabel9.setBorder(javax.swing.BorderFactory.createEmptyBorder(4, 0, 0, 0));
+        jLabel9.setMaximumSize(new java.awt.Dimension(37000, 16));
+        btnServicios.add(jLabel9);
+
+        jPanel2.add(btnServicios);
+
+        btnCitas.setBorder(javax.swing.BorderFactory.createEmptyBorder(4, 4, 4, 4));
+        btnCitas.setMaximumSize(new java.awt.Dimension(40, 40));
+        btnCitas.setMinimumSize(new java.awt.Dimension(40, 40));
+        btnCitas.setOpaque(false);
+        btnCitas.setLayout(new javax.swing.BoxLayout(btnCitas, javax.swing.BoxLayout.Y_AXIS));
+
+        btnSidebarCitas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/SidebarIcon_Citas.png"))); // NOI18N
+        btnSidebarCitas.setAlignmentX(0.5F);
+        btnSidebarCitas.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 0, 0, 0));
+        btnSidebarCitas.setBorderPainted(false);
+        btnSidebarCitas.setContentAreaFilled(false);
+        btnSidebarCitas.setFocusPainted(false);
+        btnSidebarCitas.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        btnSidebarCitas.setMaximumSize(new java.awt.Dimension(24000, 24));
+        btnSidebarCitas.setMinimumSize(new java.awt.Dimension(24, 24));
+        btnSidebarCitas.setPreferredSize(new java.awt.Dimension(24, 24));
+        btnSidebarCitas.setRolloverIcon(new javax.swing.ImageIcon(getClass().getResource("/img/SidebarIcon_CitasHover.png"))); // NOI18N
+        btnSidebarCitas.addActionListener(this::btnSidebarCitasActionPerformed);
+        btnCitas.add(btnSidebarCitas);
+
+        jLabel7.setForeground(new java.awt.Color(89, 79, 76));
+        jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel7.setText("Citas");
+        jLabel7.setAlignmentX(0.5F);
+        jLabel7.setBorder(javax.swing.BorderFactory.createEmptyBorder(4, 0, 0, 0));
+        jLabel7.setMaximumSize(new java.awt.Dimension(37000, 16));
+        btnCitas.add(jLabel7);
+
+        jPanel2.add(btnCitas);
 
         jPanel1.add(jPanel2, new java.awt.GridBagConstraints());
 
@@ -660,7 +741,7 @@ public class Servicios extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(MainContent, javax.swing.GroupLayout.DEFAULT_SIZE, 1080, Short.MAX_VALUE)
+            .addComponent(MainContent, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -821,11 +902,15 @@ public class Servicios extends javax.swing.JFrame {
     private javax.swing.JPanel TableContainerPadding;
     private javax.swing.JPanel TableFooter;
     private javax.swing.JLabel TitleModule;
+    private javax.swing.JPanel btnCitas;
+    private javax.swing.JPanel btnClientes;
     private javax.swing.JButton btnCrearRegistro;
     private javax.swing.JButton btnEditar;
     private javax.swing.JButton btnEliminar;
     private javax.swing.JButton btnLimpiar;
+    private javax.swing.JPanel btnMascotas;
     private javax.swing.JButton btnSaberMas;
+    private javax.swing.JPanel btnServicios;
     private javax.swing.JButton btnSidebarCitas;
     private javax.swing.JButton btnSidebarClientes;
     private javax.swing.JButton btnSidebarMascotas;
@@ -837,6 +922,10 @@ public class Servicios extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel10;
     private javax.swing.JPanel jPanel11;
