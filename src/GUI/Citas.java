@@ -45,7 +45,7 @@ public class Citas extends javax.swing.JFrame {
     }
     
     public void limpiarCampos() {
-        jtfHora.setText("");
+        cbHora.setSelectedIndex(-1);
         cbMascota.setSelectedIndex(-1);
         cbServicio.setSelectedIndex(-1);
         jtaMotivo.setText("");
@@ -133,7 +133,7 @@ public class Citas extends javax.swing.JFrame {
         jDateChooser = new com.toedter.calendar.JDateChooser();
         jPanel8 = new javax.swing.JPanel();
         jlNombre = new javax.swing.JLabel();
-        jtfHora = new javax.swing.JTextField();
+        cbHora = new javax.swing.JComboBox<>();
         jPanel18 = new javax.swing.JPanel();
         jlNombre4 = new javax.swing.JLabel();
         cbMascota = new javax.swing.JComboBox<>();
@@ -483,14 +483,9 @@ public class Citas extends javax.swing.JFrame {
         jlNombre.setPreferredSize(new java.awt.Dimension(80, 16));
         jPanel8.add(jlNombre);
 
-        jtfHora.setBackground(new java.awt.Color(251, 250, 249));
-        jtfHora.setForeground(new java.awt.Color(89, 79, 76));
-        jtfHora.setHorizontalAlignment(javax.swing.JTextField.LEFT);
-        jtfHora.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(215, 210, 208), 1, true));
-        jtfHora.setMaximumSize(new java.awt.Dimension(2147483647, 28));
-        jtfHora.setMinimumSize(new java.awt.Dimension(64, 28));
-        jtfHora.setPreferredSize(new java.awt.Dimension(71, 28));
-        jPanel8.add(jtfHora);
+        cbHora.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "08:00 a.m. - 09:00 a.m.", "09:00 a.m. - 10:00 a.m.", "10:00 a.m. - 11:00 a.m.", "11:00 a.m. -12:00 p.m.", "12:00 p.m. - 01:00 p.m.", "01:00 p.m. - 02:00 p.m.", "04:00 p.m. - 05:00 p.m.", "05:00 p.m. - 06:00 p.m.", "06:00 p.m. - 07:00 p.m.", "07:00 p.m. - 08:00 p.m." }));
+        cbHora.setSelectedIndex(-1);
+        jPanel8.add(cbHora);
 
         jPanel6.add(jPanel8);
 
@@ -857,7 +852,7 @@ public class Citas extends javax.swing.JFrame {
     private void btnCrearRegistroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCrearRegistroActionPerformed
         // TODO add your handling code here:
         java.util.Date fechaSeleccionada = jDateChooser.getDate();
-        String hora = jtfHora.getText().trim();
+        String hora = cbHora.getSelectedItem().toString();
         String motivo = jtaMotivo.getText().trim();
 
         if (hora.isEmpty() ||
@@ -934,7 +929,7 @@ public class Citas extends javax.swing.JFrame {
             jDateChooser.setDate(null);
         }
 
-        jtfHora.setText(TablaConsultas.getValueAt(fila, 2).toString());
+        cbHora.setSelectedItem(TablaConsultas.getValueAt(fila, 2).toString());
 
         int idMascotaTabla = Integer.parseInt(TablaConsultas.getValueAt(fila, 3).toString());
         for (int i = 0; i < cbMascota.getItemCount(); i++) {
@@ -1060,6 +1055,7 @@ public class Citas extends javax.swing.JFrame {
     private javax.swing.JButton btnSidebarServicios1;
     private javax.swing.JButton btnSoporte;
     private javax.swing.JButton btnVolverInicio;
+    private javax.swing.JComboBox<String> cbHora;
     private javax.swing.JComboBox<MascotasPOJO> cbMascota;
     private javax.swing.JComboBox<ServiciosPOJO> cbServicio;
     private com.toedter.calendar.JDateChooser jDateChooser;
@@ -1102,6 +1098,5 @@ public class Citas extends javax.swing.JFrame {
     private javax.swing.JLabel jlNombre4;
     private javax.swing.JLabel jlNombre5;
     private javax.swing.JTextArea jtaMotivo;
-    private javax.swing.JTextField jtfHora;
     // End of variables declaration//GEN-END:variables
 }
