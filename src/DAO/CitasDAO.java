@@ -54,7 +54,22 @@ public class CitasDAO {
     
     public List<CitasPOJO> listarCitas() {
         List<CitasPOJO> listaCitas = new ArrayList<>();
-        String sql = "SELECT * FROM citas";
+        String sql = """
+                        SELECT
+                            c.id_cita,
+                            c.fecha,
+                            c.hora,
+                            c.motivo,
+                            m.id_mascota,
+                            m.nombre AS nombre_mascota,
+                            s.id_servicio,
+                            s.tipo_servicio AS nombre_servicio
+                        FROM citas AS c
+                        INNER JOIN mascotas AS m
+                            ON c.id_mascota = m.id_mascota
+                        INNER JOIN servicios AS s
+                            ON c.id_servicio = s.id_servicio
+                     """;
         
         try {
             con = cn.getConnection();
@@ -69,7 +84,9 @@ public class CitasDAO {
                 citas.setHora(rs.getString("hora"));
                 citas.setMotivo(rs.getString("motivo"));
                 citas.setIdMascota(rs.getInt("id_mascota"));
+                citas.setNombreMascota(rs.getString("nombre_mascota"));
                 citas.setIdServicio(rs.getInt("id_servicio"));
+                citas.setNombreServicio(rs.getString("nombre_servicio"));
                 
                 listaCitas.add(citas);
             } 

@@ -36,8 +36,8 @@ public class Citas extends javax.swing.JFrame {
             fila[0] = cita.get(i).getIdCita();
             fila[1] = cita.get(i).getFecha();
             fila[2] = cita.get(i).getHora();
-            fila[3] = cita.get(i).getIdMascota();
-            fila[4] = cita.get(i).getIdServicio();
+            fila[3] = cita.get(i).getNombreMascota();
+            fila[4] = cita.get(i).getNombreServicio();
             fila[5] = cita.get(i).getMotivo();
 
             modelo.addRow(fila);
