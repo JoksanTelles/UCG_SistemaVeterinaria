@@ -900,27 +900,39 @@ public class Citas extends javax.swing.JFrame {
             jDateChooser.setDate(null);
         }
 
-        cbHora.setSelectedItem(TablaConsultas.getValueAt(fila, 2).toString());
+        Object valorHora = TablaConsultas.getValueAt(fila,2);
+        cbHora.setSelectedItem(valorHora != null ? valorHora.toString() : null);
 
-        int idMascotaTabla = Integer.parseInt(TablaConsultas.getValueAt(fila, 3).toString());
-        for (int i = 0; i < cbMascota.getItemCount(); i++) {
-            MascotasPOJO m = cbMascota.getItemAt(i);
-            if (m.getIdMascota() == idMascotaTabla) {
-                cbMascota.setSelectedIndex(i);
-                break;
+        Object valorMascota = TablaConsultas.getValueAt(fila, 3);
+        cbMascota.setSelectedIndex(-1);
+        cbServicio.setSelectedIndex(-1);
+        if (valorMascota != null) {
+            String nombreMascotaTabla = valorMascota.toString().trim();
+            
+            for (int i = 0; i < cbMascota.getItemCount(); i++) {
+                MascotasPOJO mascota = cbMascota.getItemAt(i);
+                if (mascota != null && mascota.toString().trim().equalsIgnoreCase(nombreMascotaTabla)) {
+                    cbMascota.setSelectedIndex(i);
+                    break;
+                }
             }
         }
-
-        int idServicioTabla = Integer.parseInt(TablaConsultas.getValueAt(fila, 4).toString());
-        for (int i = 0; i < cbServicio.getItemCount(); i++) {
-            ServiciosPOJO s = cbServicio.getItemAt(i);
-            if (s.getIdServicio() == idServicioTabla) {
-                cbServicio.setSelectedIndex(i);
-                break;
+        
+        Object valorServicio = TablaConsultas.getValueAt(fila, 4);
+        cbServicio.setSelectedIndex(-1);
+        if (valorServicio != null) {
+            String nombreServicioTabla = valorServicio.toString().trim();
+            
+            for (int i = 0; i < cbServicio.getItemCount(); i++) {
+                ServiciosPOJO servicio = cbServicio.getItemAt(i);
+                if (servicio != null && servicio.toString().trim().equalsIgnoreCase(nombreServicioTabla)) {
+                    cbServicio.setSelectedIndex(i);
+                    break;
+                }
             }
         }
-
-        jtaMotivo.setText(TablaConsultas.getValueAt(fila, 5).toString());
+        Object valorMotivo = TablaConsultas.getValueAt(fila, 5);
+        jtaMotivo.setText(valorMotivo != null ? valorMotivo.toString() : "");
     }//GEN-LAST:event_btnEditarActionPerformed
 
     private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
