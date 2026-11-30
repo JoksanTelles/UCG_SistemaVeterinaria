@@ -3,6 +3,7 @@ package GUI;
 import DAO.ServiciosDAO;
 import POJO.ServiciosPOJO;
 import java.util.List;
+import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
@@ -17,7 +18,17 @@ public class Servicios extends javax.swing.JFrame {
         initComponents();
         
         this.setLocationRelativeTo(this);
+        setExtendedState(JFrame.MAXIMIZED_BOTH);
         listarServicios();
+        mostrarRegistros();
+    }
+    
+    public void mostrarRegistros() {
+        if (serviciosDAO.contarTotal() == 1) {
+            jlTotalRegistros.setText(serviciosDAO.contarTotal() + " registro");
+        } else {
+            jlTotalRegistros.setText(serviciosDAO.contarTotal() + " registros");
+        }
     }
     
     public void listarServicios() {
@@ -114,7 +125,7 @@ public class Servicios extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         TablaServicios = new javax.swing.JTable();
         TableFooter = new javax.swing.JPanel();
-        jLabel5 = new javax.swing.JLabel();
+        jlTotalRegistros = new javax.swing.JLabel();
         jPanel10 = new javax.swing.JPanel();
         jPanel7 = new javax.swing.JPanel();
         btnEditar = new javax.swing.JButton();
@@ -159,7 +170,6 @@ public class Servicios extends javax.swing.JFrame {
         jPanel2.setLayout(new java.awt.GridLayout(4, 1));
 
         btnClientes.setBorder(javax.swing.BorderFactory.createEmptyBorder(4, 4, 4, 4));
-        btnClientes.setAlignmentX(0.5F);
         btnClientes.setMaximumSize(new java.awt.Dimension(40, 40));
         btnClientes.setMinimumSize(new java.awt.Dimension(40, 40));
         btnClientes.setOpaque(false);
@@ -405,6 +415,7 @@ public class Servicios extends javax.swing.JFrame {
         jlNombre.setPreferredSize(new java.awt.Dimension(80, 16));
         jPanel8.add(jlNombre);
 
+        jtfTipo.setBackground(new java.awt.Color(251, 250, 249));
         jtfTipo.setMargin(new java.awt.Insets(2, 8, 2, 8));
         jtfTipo.setMaximumSize(new java.awt.Dimension(2147483647, 28));
         jtfTipo.setMinimumSize(new java.awt.Dimension(64, 28));
@@ -459,7 +470,9 @@ public class Servicios extends javax.swing.JFrame {
         jPanel13.add(jlNombre2);
 
         JScrollPane.setBackground(new java.awt.Color(255, 255, 255));
+        JScrollPane.setOpaque(false);
 
+        jtfDescripcion.setBackground(new java.awt.Color(251, 250, 249));
         jtfDescripcion.setColumns(1);
         jtfDescripcion.setRows(5);
         jtfDescripcion.setWrapStyleWord(true);
@@ -569,11 +582,11 @@ public class Servicios extends javax.swing.JFrame {
         TableFooter.setOpaque(false);
         TableFooter.setLayout(new javax.swing.BoxLayout(TableFooter, javax.swing.BoxLayout.LINE_AXIS));
 
-        jLabel5.setForeground(new java.awt.Color(89, 79, 66));
-        jLabel5.setText("23 registros");
-        jLabel5.setAlignmentX(0.5F);
-        jLabel5.setMaximumSize(new java.awt.Dimension(37000, 16));
-        TableFooter.add(jLabel5);
+        jlTotalRegistros.setForeground(new java.awt.Color(89, 79, 66));
+        jlTotalRegistros.setText("23 registros");
+        jlTotalRegistros.setAlignmentX(0.5F);
+        jlTotalRegistros.setMaximumSize(new java.awt.Dimension(37000, 16));
+        TableFooter.add(jlTotalRegistros);
 
         jPanel10.setMaximumSize(new java.awt.Dimension(240, 32));
         jPanel10.setMinimumSize(new java.awt.Dimension(240, 32));
@@ -921,7 +934,6 @@ public class Servicios extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
@@ -948,6 +960,7 @@ public class Servicios extends javax.swing.JFrame {
     private javax.swing.JLabel jlNombre;
     private javax.swing.JLabel jlNombre1;
     private javax.swing.JLabel jlNombre2;
+    private javax.swing.JLabel jlTotalRegistros;
     private javax.swing.JTextField jtfCosto;
     private javax.swing.JTextArea jtfDescripcion;
     private javax.swing.JTextField jtfTipo;

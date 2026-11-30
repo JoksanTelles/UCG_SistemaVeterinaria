@@ -154,4 +154,21 @@ public class CitasDAO {
             }
         }
     }
+    
+    public int contarTotal() {
+        String sql = "SELECT COUNT(*) FROM citas";
+        
+        try {
+            con = cn.getConnection();
+            ps = con.prepareStatement(sql);
+            rs = ps.executeQuery();
+            
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, e.toString());
+        }
+        return 0;
+    }
 }

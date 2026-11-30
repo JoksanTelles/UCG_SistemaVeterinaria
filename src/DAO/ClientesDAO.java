@@ -145,4 +145,21 @@ public class ClientesDAO {
             }
         }
     }
+    
+    public int contarTotal() {
+        String sql = "SELECT COUNT(*) FROM clientes";
+        
+        try {
+            con = cn.getConnection();
+            ps = con.prepareStatement(sql);
+            rs = ps.executeQuery();
+            
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, e.toString());
+        }
+        return 0;
+    }
 }
